@@ -1,6 +1,10 @@
-.git
+.git/
 .gitignore
+.wrangler/
 README.md
 wrangler.jsonc
+.assetsignore
 SITE-COPY.txt
 *.zip
+CNAME
+.nojekyll

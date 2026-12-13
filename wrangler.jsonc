@@ -1,10 +1,13 @@
 {
   // Static site on Cloudflare Workers (static assets, no server code).
-  // Every file in the repo root is published as-is; there is no build step,
-  // so `npx wrangler deploy` uploads the directory and nothing else.
+  // Every file in the repo root is published as-is; there is no build step.
   "name": "declancourtpartner-site",
   "compatibility_date": "2026-12-13",
+  "workers_dev": true,
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    // "none" = serve paths exactly. The default prettifies /privacy.html to
+    // /privacy with a 307, which every internal link would pay for.
+    "html_handling": "none"
   }
 }
