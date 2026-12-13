@@ -1,0 +1,10 @@
+{
+  // Static site on Cloudflare Workers (static assets, no server code).
+  // Every file in the repo root is published as-is; there is no build step,
+  // so `npx wrangler deploy` uploads the directory and nothing else.
+  "name": "declancourtpartner-site",
+  "compatibility_date": "2026-12-13",
+  "assets": {
+    "directory": "./"
+  }
+}
