@@ -48,4 +48,18 @@ It is a review tool, not site content.
 
 ## Deploy
 
-GitHub Pages, `main` branch, root folder. Custom domain via the `CNAME` file.
+Hosted on **Cloudflare Workers** (static assets), building from this repo.
+
+- Push to `main` → Cloudflare rebuilds in about a minute. There is no build
+  command; `npx wrangler deploy` uploads the directory as-is.
+- `wrangler.jsonc` holds the config. `html_handling: "none"` serves paths
+  exactly, so `privacy.html` resolves directly instead of redirecting to
+  `/privacy`.
+- `_redirects` maps the bare root to `index.html` (needed because of the above).
+- `_headers` sets security headers and asset caching — something GitHub Pages
+  could not do.
+- `.assetsignore` keeps repo files, build artefacts, and GitHub Pages leftovers
+  out of the published assets.
+
+Live at `https://declancourtpartner.com` and `https://www.declancourtpartner.com`.
+
