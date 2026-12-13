@@ -1,0 +1,4 @@
+# Serve the homepage for "/" without a redirect.
+# Required because html_handling is "none", which maps paths exactly and
+# therefore has nothing to serve at the bare root.
+/  /index.html  200
